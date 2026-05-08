@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>SB Product Planner</title>
+  <meta name="description" content="제품기획 양식 기반 플래너: 기획안, 개발 체크리스트, 사양서, 가격구조, 판매계획, 프리믹스 XLSX 내보내기 PWA" />
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand-block">
+      <p class="eyebrow">SB WORK TOOL</p>
+      <h1>제품기획 프로덕트 플래너</h1>
+      <p class="subtitle">기획안 · 개발 체크리스트 · 완제품 사양서 · 가격구조 · 월 판매계획 · 프리믹스를 한 번에 관리하고 XLSX로 내보냅니다.</p>
+    </div>
+    <div class="header-actions">
+      <button id="installBtn" class="btn ghost" hidden>앱 설치</button>
+      <button class="btn ghost" data-action="exportJson">JSON 백업</button>
+      <label class="btn ghost file-btn" for="importFile">가져오기</label>
+      <input id="importFile" type="file" accept="application/json" hidden />
+      <button class="btn primary" data-action="exportAllZip">전체 XLSX ZIP</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar" aria-label="제품 목록">
+      <div class="sidebar-title">
+        <h2>제품</h2>
+        <button class="btn primary" data-action="addProduct">+ 새 제품</button>
+      </div>
+      <div class="search-box">
+        <input id="productSearch" type="search" placeholder="제품명, 제조사, 단계 검색" />
+      </div>
+      <ul id="productList" class="product-list"></ul>
+      <button class="btn subtle full" data-action="sampleProduct">샘플 데이터 추가</button>
+    </aside>
+
+    <section class="workspace" aria-live="polite">
+      <nav class="tabs" aria-label="제품기획 양식">
+        <button class="tab active" data-tab="overview">요약</button>
+        <button class="tab" data-tab="plan">기획안</button>
+        <button class="tab" data-tab="checklist">개발 체크리스트</button>
+        <button class="tab" data-tab="formulation">원료·프리믹스</button>
+        <button class="tab" data-tab="specification">완제품 사양서</button>
+        <button class="tab" data-tab="priceSales">가격·판매계획</button>
+        <button class="tab" data-tab="labelQa">표시·Q&A</button>
+        <button class="tab" data-tab="reportExport">양식 모음</button>
+      </nav>
+
+      <section id="overview" class="panel active"></section>
+      <section id="plan" class="panel"></section>
+      <section id="checklist" class="panel"></section>
+      <section id="formulation" class="panel"></section>
+      <section id="specification" class="panel"></section>
+      <section id="priceSales" class="panel"></section>
+      <section id="labelQa" class="panel"></section>
+      <section id="reportExport" class="panel"></section>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="templates.js"></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
